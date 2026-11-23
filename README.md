@@ -1,6 +1,6 @@
 # Today
 
-A small iOS app that shows one day: the events from the calendars already on the phone, and a short list of one-off tasks for that day.
+A small iOS app that shows one day: the events from the calendars already on the phone, a short list of one-off tasks for that day, and what you ate.
 
 Mockups: https://claude.ai/artifact/NfGdgfthtg9pugdXn53brr
 
@@ -11,15 +11,17 @@ What it does:
 - Shows the events for the selected day (today when the app opens), read from the calendars set up on the device.
 - Lets you add, edit and delete events through Apple's own event screens.
 - Lets you add a task to any day, tick it off, fix its title, delete it, and move an unfinished task to another day.
-- Syncs tasks across your own devices through iCloud.
+- Lets you note what you ate today or on a past day, one food at a time, and fix or delete an entry.
+- Syncs tasks and food across your own devices through iCloud.
 
-What it doesn't do (YAGNI): due times, reminders or notifications, recurrence, priorities, tags, projects, subtasks, notes, a custom event editor, accounts, or any server.
+What it doesn't do (YAGNI): due times, reminders or notifications, recurrence, priorities, tags, projects, subtasks, notes, a custom event editor, accounts, or any server. For food: calories, nutrients, portions, meal labels, times, photos, streaks, charts, search across days, export, or planning meals ahead.
 
 ## Screens
 
 | Screen | Purpose |
 | --- | --- |
-| Day view | The date and week strip on a slab of the theme colour, then calendar events, then tasks with an inline "Add a task" field. The date is a large rounded numeral beside the spoken day and the month; tap it to pick a day. Scrolling the day folds the header to one line ("Sat, Nov 7 morning"). Tap an event for Apple's event detail sheet; the floating calendar button in the corner adds an event on that day. Tap a task's title to edit it. |
+| Day view | The date and week strip on a slab of the theme colour, then calendar events, then tasks with an inline "Add a task" field, then, on today and past days, Food. The date is a large rounded numeral beside the spoken day and the month; tap it to pick a day. Scrolling the day folds the header to one line ("Sat, Nov 7 morning"). Tap an event for Apple's event detail sheet; the floating calendar button in the corner adds an event on that day. Tap a task's title to edit it. |
+| Food | One pill per food, in the order added, wrapping across the page. The add field reads "What did you eat?" on an empty day and "Add food" after that; Return adds exactly what you typed and keeps the keyboard up, and Return on an empty field puts it away. While it's focused, a strip of suggestions sits just above the keyboard and a tap adds one: your five most-logged foods while the field is empty, then, as you type, up to eight of your own foods and then common ones that match. Tap a pill to fix its name (clearing it deletes the entry); long-press for **Delete**. |
 | Move to… | Long-press a task for **Tomorrow** (one tap) or **Move…**, which opens a sheet with Tomorrow, Next week and a month picker, and **Delete**. Done tasks only offer Delete. |
 | Leftovers prompt | When yesterday still has open tasks, a banner on today offers **Bring to today** (moves them all) or **Not now** (hides the banner until tomorrow). Nothing moves without asking. |
 | Settings | Turn individual calendars on or off. Shows iCloud sync status. Appearance is a one-tap System / Light / Dark toggle; each theme is shown as its own day in miniature. |
@@ -36,6 +38,8 @@ What it doesn't do (YAGNI): due times, reminders or notifications, recurrence, p
 - **Tasks can be added to any day** you're viewing, past or future.
 - **Tasks can be edited and deleted**: tap the title to edit it in place, long-press for Delete. Task rows have no swipe actions, so a horizontal swipe anywhere on the day always changes the day.
 - **Finished tasks are kept forever**, so browsing back shows what got done. No cleanup logic.
+- **Food is a quiet third use**, at the end of the page and only on today and past days, since there's nothing to log yet on days to come. It's a list of names and nothing more: no nutrition tracking of any kind, and no Settings switch, since it touches nothing else. The same food can appear twice in a day.
+- **Food suggestions come from the journal itself.** Your foods are the distinct names in your entries, counted, so there's no separate list to keep up and deleting a typo's only entry removes it from suggestions. While typing, the strip shows your foods whose name starts with the text (most-logged first), then your foods where every typed word starts one of their words ("salad" finds Chicken Caesar salad), then the same two tiers from `CommonFoods.txt`, about 1,000 everyday names, most common first. Case and accents are ignored: "cafe" finds Café au lait, and "coffee" and "Coffee" count as one food. Suggestions sit above the keyboard because Food is last on the page, where a list under the field would be covered. The food field has autocorrection off, so iOS's own predictive bar doesn't stack under the strip, and the Today corner button steps aside while it's focused.
 - **Events are edited with Apple's screens.** Tapping an event opens Apple's event detail sheet, with its Edit and Delete for events you can change; the floating calendar button opens Apple's event editor, starting at the next hour today or 9:00 on other days, in the default calendar. Apple's detail sheet always shows Delete (`allowsEditing` only hides Edit), so a read-only sheet wasn't possible.
 - **Declined invitations are hidden.** All-day events show as a slim row at the top of the events card.
 - **iPhone only.** iCloud sync still covers a second iPhone or a reinstall.
@@ -54,7 +58,7 @@ All built-in frameworks, iOS 17+, iPhone only (`TARGETED_DEVICE_FAMILY = 1`).
   - New event: `EKEventEditViewController` with an unsaved `EKEvent` on the viewed day, also wrapped and shown as a sheet. It saves to the store itself.
   - Listen for `.EKEventStoreChanged` and refetch.
   - Store the IDs of hidden calendars (`calendarIdentifier`) in `@AppStorage`. Events themselves are never stored.
-- **SwiftData + CloudKit** (private database) for tasks.
+- **SwiftData + CloudKit** (private database) for tasks and food.
   - Turn on the iCloud capability with a CloudKit container, plus Background Modes → Remote notifications.
   - CloudKit-backed models need every property optional or defaulted, and no `@Attribute(.unique)`.
   - **Turning on iCloud sync.** v1 builds store tasks on the device only, so the app signs with a free Personal Team. Sync needs a paid Apple Developer Program membership. Then, in Signing & Capabilities, add iCloud (CloudKit, with your container) and Background Modes → Remote notifications (`Today/Today-iCloud.entitlements.disabled` has the matching entitlements), and add `ICLOUD_SYNC` to Active Compilation Conditions. Tasks created before sync is turned on are not lost: the sync build opens the same on-device store and uploads the tasks already in it. That only holds while the bundle ID stays the same; a new bundle ID is a new app with an empty store.
@@ -70,11 +74,21 @@ final class TaskItem {
     var isDone: Bool = false
     var createdAt: Date = Date()
 }
+
+@Model
+final class FoodEntry {
+    var id: UUID = UUID()
+    var name: String = ""
+    var day: String = ""        // the same date key as tasks
+    var createdAt: Date = Date()
+}
 ```
 
 - `day` is a plain date key, not a `Date`, so a task doesn't drift to another day when the device changes time zone.
 - Moving a task just sets `day`.
 - Sort order: open tasks first, then done tasks (crossed out), each by `createdAt`. No manual reordering in v1.
+- Food entries are shown in `createdAt` order. The time is kept only for ordering and isn't shown.
+- Adding `FoodEntry` to the container is an additive change: SwiftData migrates the existing store and keeps the tasks in it.
 - Leftovers are `day == yesterday && !isDone`. **Bring to today** sets their `day` to today. **Not now** saves today's date in `@AppStorage` so the banner stays hidden until tomorrow.
 
 ## Later, maybe

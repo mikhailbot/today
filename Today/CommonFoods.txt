@@ -1,0 +1,1009 @@
+Coffee
+Tea
+Water
+Eggs
+Toast
+Banana
+Apple
+Oatmeal
+Yogurt
+Cereal
+Bagel
+Orange juice
+Milk
+Sandwich
+Salad
+Soup
+Pizza
+Pasta
+Rice
+Chicken
+Burger
+Fries
+Chips
+Cheese
+Chocolate
+Sushi
+Tacos
+Burrito
+Steak
+Salmon
+Tuna sandwich
+Grilled cheese
+Peanut butter toast
+Avocado toast
+Smoothie
+Granola
+Pancakes
+Waffles
+French toast
+Bacon
+Sausage
+Omelette
+Scrambled eggs
+Croissant
+Muffin
+Crackers
+Popcorn
+Nuts
+Almonds
+Cashews
+Trail mix
+Cookies
+Ice cream
+Cake
+Brownie
+Donut
+Candy
+Granola bar
+Protein bar
+Hummus
+Carrots
+Celery
+Cucumber
+Tomatoes
+Grapes
+Strawberries
+Blueberries
+Raspberries
+Cherries
+Watermelon
+Mango
+Pineapple
+Pear
+Peach
+Orange
+Clementine
+Kiwi
+Chicken salad
+Caesar salad
+Greek salad
+Chicken soup
+Chicken wings
+Chicken nuggets
+Chicken sandwich
+Ramen
+Pho
+Pad thai
+Curry
+Butter chicken
+Fried rice
+Stir fry
+Dumplings
+Spring rolls
+Noodles
+Mac and cheese
+Lasagna
+Spaghetti
+Meatballs
+Chili
+Stew
+Roast chicken
+Pork chops
+Shrimp
+Fish and chips
+Poutine
+Hot dog
+Quesadilla
+Nachos
+Wrap
+Pita
+Falafel
+Shawarma
+Gyro
+Bread
+Butter
+Jam
+Honey
+Peanut butter
+Cottage cheese
+Cream cheese
+Cheesecake
+Cheddar
+Chickpeas
+Lentils
+Beans
+Tofu
+Edamame
+Broccoli
+Spinach
+Kale
+Potatoes
+Mashed potatoes
+Sweet potato
+Corn
+Peas
+Mushrooms
+Peppers
+Garlic bread
+Beer
+Wine
+Juice
+Soda
+Sparkling water
+Kombucha
+Latte
+Cappuccino
+Espresso
+Hot chocolate
+Chai
+Green tea
+Matcha
+Protein shake
+Pretzels
+Rice cakes
+Dark chocolate
+Apple pie
+Pie
+Pudding
+Pickles
+Olives
+Salsa
+Guacamole
+Bánh mì
+Crêpes
+Café au lait
+Sushi roll
+Poke bowl
+Burrito bowl
+Fruit salad
+Veggie burger
+Bean burrito
+Egg sandwich
+Breakfast sandwich
+Cinnamon roll
+Scone
+Biscotti
+Tiramisu
+Gelato
+Frozen yogurt
+Mixed nuts
+Beef jerky
+Cheese pizza
+Pepperoni pizza
+Chocolate milk
+Iced coffee
+Cold brew
+Lemonade
+Iced tea
+Coconut water
+Sports drink
+Energy drink
+Hard-boiled egg
+Fried eggs
+Greek yogurt
+English muffin
+Hash browns
+Breakfast burrito
+Eggs Benedict
+Overnight oats
+Banana bread
+Blueberry muffin
+Bagel with cream cheese
+Toast with jam
+Cheeseburger
+Hamburger
+Fried chicken
+Grilled chicken
+Chicken breast
+Chicken tenders
+Chicken wrap
+Chicken Caesar salad
+Chicken fried rice
+Chicken noodle soup
+Chicken curry
+Chicken tikka masala
+Chicken parmesan
+Chicken pot pie
+Chicken stir fry
+Chicken shawarma
+Chicken burrito
+Chicken quesadilla
+Chicken tacos
+Rotisserie chicken
+Turkey sandwich
+Ham sandwich
+Ham and cheese sandwich
+BLT
+Club sandwich
+Egg salad sandwich
+Peanut butter and jelly sandwich
+Sub
+Panini
+Grilled chicken sandwich
+Philly cheesesteak
+Pulled pork sandwich
+Meatball sub
+Tuna salad
+Egg salad
+Potato salad
+Pasta salad
+Coleslaw
+Garden salad
+Side salad
+Cobb salad
+Caprese salad
+Quinoa salad
+Kale salad
+Spinach salad
+Tomato soup
+Minestrone
+Lentil soup
+Split pea soup
+Butternut squash soup
+French onion soup
+Clam chowder
+Miso soup
+Wonton soup
+Vegetable soup
+Beef stew
+Spaghetti and meatballs
+Spaghetti bolognese
+Fettuccine Alfredo
+Carbonara
+Pesto pasta
+Penne
+Ravioli
+Tortellini
+Gnocchi
+Risotto
+Baked ziti
+Margherita pizza
+Hawaiian pizza
+Veggie pizza
+Pizza slice
+Meatloaf
+Roast beef
+Pot roast
+Pulled pork
+Ribs
+Brisket
+Pork tenderloin
+Ham
+Turkey
+Lamb chops
+Grilled salmon
+Baked salmon
+Smoked salmon
+Cod
+Tilapia
+Halibut
+Trout
+Tuna
+Scallops
+Crab
+Lobster
+Mussels
+Calamari
+Fish tacos
+Shrimp tacos
+Shrimp scampi
+Corn dog
+Mozzarella sticks
+Onion rings
+Sweet potato fries
+Tater tots
+Baked potato
+Roasted potatoes
+Corn on the cob
+Baked beans
+Cornbread
+Enchiladas
+Fajitas
+Tamales
+Taco salad
+Chips and salsa
+Chips and guacamole
+Queso
+Refried beans
+Mexican rice
+Churros
+Teriyaki chicken
+General Tso's chicken
+Orange chicken
+Sweet and sour chicken
+Kung pao chicken
+Beef and broccoli
+Chow mein
+Lo mein
+Egg rolls
+Pot stickers
+Bibimbap
+Bulgogi
+Kimchi
+Sashimi
+California roll
+Spicy tuna roll
+Tempura
+Chicken katsu
+Gyoza
+Udon
+Pad see ew
+Green curry
+Red curry
+Massaman curry
+Tom yum
+Vermicelli bowl
+Summer rolls
+Palak paneer
+Chana masala
+Dal
+Biryani
+Samosa
+Naan
+Roti
+Tandoori chicken
+Korma
+Kebab
+Souvlaki
+Tzatziki
+Baba ganoush
+Tabbouleh
+Spanakopita
+Couscous
+Paella
+Potato chips
+Tortilla chips
+Cheese crackers
+Graham crackers
+Rice crackers
+Pita chips
+Peanuts
+Pistachios
+Walnuts
+Pecans
+Sunflower seeds
+Pumpkin seeds
+Raisins
+Dried fruit
+Dates
+Applesauce
+Fruit cup
+Apple with peanut butter
+Cheese and crackers
+String cheese
+Deviled eggs
+Veggies and dip
+Carrot sticks
+Energy balls
+Pudding cup
+Jello
+Gummy bears
+Licorice
+Marshmallows
+Chocolate bar
+Milk chocolate
+Peanut butter cups
+Chocolate chip cookies
+Oatmeal cookies
+Sugar cookies
+Shortbread
+Cupcake
+Chocolate cake
+Carrot cake
+Pumpkin pie
+Ice cream sandwich
+Ice cream cone
+Sundae
+Popsicle
+Sorbet
+Milkshake
+Apple crisp
+Rice pudding
+Lemon
+Lime
+Grapefruit
+Plum
+Nectarine
+Apricot
+Cantaloupe
+Honeydew
+Melon
+Papaya
+Pomegranate
+Blackberries
+Cranberries
+Mandarin
+Tangerine
+Avocado
+Mixed berries
+Lettuce
+Cabbage
+Brussels sprouts
+Cauliflower
+Asparagus
+Green beans
+Zucchini
+Eggplant
+Squash
+Butternut squash
+Beets
+Onions
+Bok choy
+Snap peas
+Bell peppers
+Cherry tomatoes
+Roasted vegetables
+Steamed vegetables
+Mixed vegetables
+Steamed broccoli
+White rice
+Brown rice
+Quinoa
+Oats
+Whole wheat toast
+Sourdough toast
+Sourdough bread
+Whole wheat bread
+White bread
+Rye bread
+Bun
+Dinner roll
+Baguette
+Soft pretzel
+Tortilla
+Pita bread
+Egg noodles
+Rice noodles
+Instant noodles
+Ground beef
+Ground turkey
+Deli turkey
+Pepperoni
+Salami
+Egg whites
+Tempeh
+Black beans
+Kidney beans
+Veggie patty
+Canned tuna
+Sardines
+Fish sticks
+Chicken strips
+Buffalo wings
+Wings
+Black coffee
+Americano
+Flat white
+Mocha
+Iced latte
+Decaf coffee
+Herbal tea
+Peppermint tea
+Chamomile tea
+Earl Grey
+Black tea
+Bubble tea
+Chai latte
+London fog
+Oat milk
+Almond milk
+Soy milk
+Apple juice
+Cranberry juice
+Grapefruit juice
+Cola
+Diet soda
+Ginger ale
+Root beer
+Club soda
+Red wine
+White wine
+Rosé
+Prosecco
+Champagne
+Cider
+Cocktail
+Margarita
+Mojito
+Gin and tonic
+Caesar
+Vodka soda
+Whisky
+Mimosa
+Kefir
+Mango lassi
+Fruit smoothie
+Green smoothie
+Poached eggs
+Fried egg
+Breakfast sausage
+Turkey bacon
+Peameal bacon
+Bacon and eggs
+Sausage and eggs
+Steak and eggs
+Bacon, egg and cheese
+Sausage and egg muffin
+Home fries
+Crumpets
+Porridge
+Instant oatmeal
+Bran muffin
+Chocolate chip muffin
+Danish
+Pain au chocolat
+Almond croissant
+Chia pudding
+Acai bowl
+Smoothie bowl
+Yogurt parfait
+Yogurt with granola
+Greek yogurt with berries
+Muesli
+Frittata
+Quiche
+Shakshuka
+Huevos rancheros
+Breakfast tacos
+Bagel and lox
+Everything bagel
+Sesame bagel
+Cinnamon raisin bagel
+Cinnamon toast
+Raisin toast
+Beans on toast
+Eggs and toast
+Bran flakes
+Corn flakes
+Cereal bar
+Cottage cheese with fruit
+Congee
+Breakfast bowl
+Cortado
+Macchiato
+Frappuccino
+Iced chai
+Matcha latte
+Iced matcha latte
+Golden milk
+Coffee with milk
+Coffee with cream
+Lemon water
+Iced green tea
+Jasmine tea
+Ginger tea
+Apple cider
+Hot apple cider
+Eggnog
+Tomato juice
+Green juice
+Pineapple juice
+Light beer
+IPA
+Lager
+Non-alcoholic beer
+Hard seltzer
+Aperol spritz
+Sangria
+Bloody Mary
+Rum and coke
+Old fashioned
+Martini
+Espresso martini
+Negroni
+Moscow mule
+Piña colada
+Whiskey sour
+Whiskey
+Bourbon
+Scotch
+Tequila
+Vodka
+Rum
+Gin
+Sake
+Mocktail
+Horchata
+Lassi
+Turkey burger
+Bacon cheeseburger
+Chicken burger
+Salmon burger
+Sliders
+Reuben
+Lobster roll
+Tuna melt
+Sloppy joe
+Veggie sandwich
+Fish sandwich
+Steak sandwich
+Chicken salad sandwich
+Montreal smoked meat
+Lettuce wraps
+Veggie wrap
+Caesar wrap
+Falafel wrap
+Chopped salad
+Green salad
+Niçoise salad
+Arugula salad
+Beet salad
+Bean salad
+Chickpea salad
+Lentil salad
+Couscous salad
+Macaroni salad
+Cucumber salad
+Seaweed salad
+Fattoush
+Grain bowl
+Buddha bowl
+Salmon bowl
+Rice bowl
+Chicken rice bowl
+Taco bowl
+Sushi bowl
+Corn chowder
+Hot and sour soup
+Pumpkin soup
+Mushroom soup
+Broccoli cheddar soup
+Black bean soup
+Potato soup
+Bone broth
+Laksa
+Soba
+Chicken stew
+Chicken and rice
+Chicken and broccoli
+Chicken and vegetables
+Chicken thighs
+Chicken drumsticks
+Chicken skewers
+Popcorn chicken
+Baked chicken
+BBQ chicken
+Honey garlic chicken
+Jerk chicken
+Chicken Alfredo
+Chicken enchiladas
+Chicken fajitas
+Chicken souvlaki
+Chicken pho
+Roast turkey
+Stuffing
+Cranberry sauce
+Gravy
+Shepherd's pie
+Tourtière
+Beef stroganoff
+Stuffed peppers
+Cabbage rolls
+Pierogies
+Perogies
+Steak frites
+Ribeye
+Sirloin
+Beef tacos
+Beef burrito
+Beef curry
+Beef stir fry
+Beef pho
+Jamaican patty
+Pork belly
+Pork ribs
+BBQ ribs
+Pork roast
+Schnitzel
+Sausage roll
+Bratwurst
+Kielbasa
+Chorizo
+Lamb
+Lamb curry
+Duck
+Rice and peas
+Crab cakes
+Shrimp cocktail
+Garlic shrimp
+Shrimp fried rice
+Shrimp pad thai
+Oysters
+Grilled fish
+Fried fish
+Teriyaki salmon
+Linguine
+Penne alla vodka
+Pasta with tomato sauce
+Mushroom risotto
+Eggplant parmesan
+Bruschetta
+Focaccia
+Breadsticks
+Garlic knots
+Calzone
+Meat lovers pizza
+BBQ chicken pizza
+Frozen pizza
+Flatbread
+Mozzarella
+Parmesan
+Feta
+Halloumi
+Brie
+Goat cheese
+Cheese curds
+Charcuterie
+Cannoli
+Chimichanga
+Carnitas
+Empanadas
+Rice and beans
+Plantains
+Fried plantains
+Egg fried rice
+Vegetable fried rice
+Tofu stir fry
+Vegetable stir fry
+Char siu
+Peking duck
+Mapo tofu
+Dan dan noodles
+Singapore noodles
+Hot pot
+Dim sum
+Har gow
+Siu mai
+Bao
+Pork buns
+Egg tart
+Scallion pancakes
+Fried dumplings
+Steamed dumplings
+Wontons
+Kimchi fried rice
+Korean fried chicken
+Japchae
+Tteokbokki
+Kimbap
+Nigiri
+Salmon roll
+Salmon avocado roll
+Onigiri
+Bento box
+Tonkatsu
+Karaage
+Katsu curry
+Japanese curry
+Yakitori
+Tonkotsu ramen
+Miso ramen
+Shoyu ramen
+Pad kra pao
+Panang curry
+Larb
+Papaya salad
+Mango sticky rice
+Satay
+Nasi goreng
+Lemongrass chicken
+Adobo
+Lumpia
+Saag paneer
+Paneer tikka
+Dal makhani
+Chicken biryani
+Pakora
+Onion bhaji
+Garlic naan
+Chapati
+Paratha
+Dosa
+Masala dosa
+Aloo gobi
+Vindaloo
+Raita
+Basmati rice
+Pulao
+Gulab jamun
+Kheer
+Masala chai
+Shish kebab
+Shish taouk
+Doner kebab
+Moussaka
+Rice pilaf
+Baklava
+Tapas
+Patatas bravas
+Spanish omelette
+Pastel de nata
+Corn chips
+Cheese puffs
+Ketchup chips
+All-dressed chips
+Animal crackers
+Saltines
+Veggie chips
+Kale chips
+Banana chips
+Seaweed snacks
+Kettle corn
+Caramel popcorn
+Snack mix
+Peanut butter pretzels
+Macadamia nuts
+Brazil nuts
+Hazelnuts
+Dried mango
+Dried apricots
+Figs
+Prunes
+Fig bars
+Fruit snacks
+Fruit leather
+Apple slices
+Orange slices
+Banana with peanut butter
+Celery with peanut butter
+Hummus and pita
+Hummus and veggies
+Protein balls
+Yogurt cup
+Turkey jerky
+Chocolate pudding
+Tapioca pudding
+Rice crispy square
+Nanaimo bar
+Butter tart
+Date squares
+Lemon bar
+Beavertail
+Maple taffy
+Maple cookies
+Doughnut
+Donut holes
+Apple fritter
+Cruller
+Bear claw
+Chocolate croissant
+Cinnamon bun
+Sticky bun
+Madeleines
+Wafers
+Digestive biscuits
+Biscuits
+Snickerdoodle
+Peanut butter cookies
+Macarons
+Blondie
+Red velvet cake
+Birthday cake
+Lemon cake
+Pound cake
+Angel food cake
+Coffee cake
+Cake pop
+Funnel cake
+Zucchini bread
+Pumpkin bread
+Lemon loaf
+Pecan pie
+Cherry pie
+Blueberry pie
+Key lime pie
+Lemon meringue pie
+Apple crumble
+Peach cobbler
+Bread pudding
+Chocolate mousse
+Crème brûlée
+Flan
+Custard
+Éclair
+Profiteroles
+Strudel
+Trifle
+Fudge
+Toffee
+Caramel
+Truffles
+Peanut brittle
+Jelly beans
+Sour candy
+Chocolate-covered almonds
+Chocolate-covered strawberries
+Yogurt-covered raisins
+S'mores
+Mochi
+Soft serve
+Sherbet
+Banana split
+Ice cream bar
+Frozen custard
+Guava
+Passion fruit
+Dragon fruit
+Lychee
+Coconut
+Frozen berries
+Fruit bowl
+Romaine
+Arugula
+Red cabbage
+Spaghetti squash
+Pumpkin
+Radishes
+Red onion
+Garlic
+Leeks
+Snow peas
+Jalapeños
+Artichokes
+Bean sprouts
+Sprouts
+Sauerkraut
+Grilled vegetables
+Stir-fried vegetables
+Salad greens
+Potato wedges
+Scalloped potatoes
+Potato skins
+Loaded fries
+Curly fries
+Truffle fries
+Chili dog
+Roasted carrots
+Roasted Brussels sprouts
+Roasted cauliflower
+Roasted sweet potatoes
+Creamed spinach
+Sautéed spinach
+Sautéed mushrooms
+Glazed carrots
+Ratatouille
+Stuffed mushrooms
+Grilled corn
+Jasmine rice
+Wild rice
+Bulgur
+Barley
+Farro
+Multigrain bread
+Glass noodles
+Cup noodles
+Turkey breast
+Deli meat
+Pinto beans
+White beans
+Chickpea curry
+Plant-based burger
+Protein powder
+Boneless wings
+Turkey chili
+Vegetarian chili
+Vegetable curry
+Coconut curry
+Thai curry
+Sour cream
+Whipped cream
+Maple syrup
+Almond butter
+Chocolate hazelnut spread
+Pesto
+Ranch dip
+Spinach dip
+French onion dip
+Leftovers
+Takeout

@@ -4,11 +4,11 @@ import SwiftData
 import UIKit
 
 /// A sample week for design screenshots: events in four coloured calendars around now (two past,
-/// one in progress, more to come), open and done tasks today, yesterday's leftovers, and a few
-/// tasks and events on the days around it.
+/// one in progress, more to come), open and done tasks today, yesterday's leftovers, a few
+/// tasks and events on the days around it, and what was eaten today and the two days before.
 ///
-/// Runs when the app is launched with `-seedSampleDay YES`. It replaces every task and the
-/// calendars it made last time, so only use it on a simulator.
+/// Runs when the app is launched with `-seedSampleDay YES`. It replaces every task, every food
+/// and the calendars it made last time, so only use it on a simulator.
 enum DebugSeed {
     static let key = "seedSampleDay"
     private static let calendarsKey = "seededCalendarIDs"
@@ -17,6 +17,7 @@ enum DebugSeed {
 
     @MainActor static func run(context: ModelContext, calendar: CalendarStore) async {
         seedTasks(context)
+        seedFood(context)
         if !calendar.hasAccess { await calendar.requestAccess() }
         if calendar.hasAccess { seedEvents(calendar.store) }
         calendar.refresh()
@@ -50,6 +51,22 @@ enum DebugSeed {
         add("Prep slides for Monday", 2)
         add("Book a haircut", 2)
         add("Car service", 4)
+        try? context.save()
+    }
+
+    private static func seedFood(_ context: ModelContext) {
+        try? context.delete(model: FoodEntry.self)
+        let today = DayKey.today()
+        let start = Date().addingTimeInterval(-3600 * 72)
+        var n = 0
+        func add(_ name: String, _ offset: Int) {
+            context.insert(FoodEntry(name: name, day: DayKey.adding(offset, to: today),
+                                     createdAt: start.addingTimeInterval(Double(n) * 3600)))
+            n += 1
+        }
+        for name in ["Coffee", "Sourdough toast", "Leftover chili", "Dark chocolate"] { add(name, -2) }
+        for name in ["Coffee", "Greek yogurt", "Chicken Caesar salad", "Coffee", "Almonds"] { add(name, -1) }
+        for name in ["Oatmeal with berries", "Coffee", "Pad see ew", "Apple"] { add(name, 0) }
         try? context.save()
     }
 

@@ -13,7 +13,7 @@ struct TodayApp: App {
         let config = ModelConfiguration(cloudKitDatabase: .none)
         #endif
         do {
-            return try ModelContainer(for: TaskItem.self, configurations: config)
+            return try ModelContainer(for: TaskItem.self, FoodEntry.self, configurations: config)
         } catch {
             fatalError("Could not open the task store: \(error)")
         }

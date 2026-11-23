@@ -20,6 +20,8 @@ struct DayView: View {
     /// The header folds to one line once the day scrolls.
     @State private var headerCollapsed = false
     @State private var celebrating = false
+    /// The day whose food field has focus; the Today button steps aside for its suggestions.
+    @FocusState private var foodFocus: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -31,6 +33,7 @@ struct DayView: View {
                     // Above the pages, so nothing scrolling shows over the slab while it folds.
                     .zIndex(1)
                 DayPager(day: $day, today: today, anchor: anchor,
+                         foodFocus: $foodFocus,
                          onMove: move,
                          onPickMove: { movingTask = $0 },
                          onPickEvent: { shownEvent = ShownEvent(event: $0) },
@@ -41,7 +44,11 @@ struct DayView: View {
                              }
                          })
             }
-            .onChange(of: day) { withAnimation(reduceMotion ? nil : .snappy) { headerCollapsed = false } }
+            .onChange(of: day) {
+                withAnimation(reduceMotion ? nil : .snappy) { headerCollapsed = false }
+                // Typing shouldn't carry on into a day you've paged away from.
+                foodFocus = nil
+            }
             .environment(\.onAllDone, {
                 withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.45)) { celebrating = true }
             })
@@ -60,8 +67,8 @@ struct DayView: View {
                     .frame(maxWidth: .infinity)
                     // Both step aside for the toast, which spans the bottom.
                     HStack(alignment: .bottom) {
-                        // While away from today, pointing the way back.
-                        if lastMove == nil && day != today {
+                        // While away from today, pointing the way back. Steps aside for the food suggestions.
+                        if lastMove == nil && day != today && foodFocus == nil {
                             CornerButton(title: "Today",
                                          systemImage: day > today ? "arrow.backward" : "arrow.forward") {
                                 day = today
@@ -96,6 +103,7 @@ struct DayView: View {
                     }
                 }
                 .animation(.snappy, value: day == today)
+                .animation(.snappy, value: foodFocus == nil)
             }
         }
         .sheet(isPresented: $showDatePicker) { datePicker }
@@ -319,6 +327,7 @@ private struct DayPager: View {
     let today: String
     /// Pages are days counted from here, so their ids stay put as `day` moves.
     let anchor: String
+    let foodFocus: FocusState<String?>.Binding
     let onMove: (TaskItem, String) -> Void
     let onPickMove: (TaskItem) -> Void
     let onPickEvent: (EKEvent) -> Void
@@ -346,6 +355,7 @@ private struct DayPager: View {
                     // of pages before the shown one to count them.
                     ZStack {
                         DayPage(day: key, today: today,
+                                foodFocus: foodFocus,
                                 onMove: onMove, onPickMove: onPickMove, onPickEvent: onPickEvent)
                             .onScrolledDown { if key == day { onScrolled($0) } }
                     }
@@ -384,10 +394,11 @@ private struct DayPager: View {
     }
 }
 
-/// One day's events, leftovers and tasks.
+/// One day's events, leftovers, tasks and, up to today, food.
 private struct DayPage: View {
     let day: String
     let today: String
+    let foodFocus: FocusState<String?>.Binding
     let onMove: (TaskItem, String) -> Void
     let onPickMove: (TaskItem) -> Void
     let onPickEvent: (EKEvent) -> Void
@@ -395,13 +406,17 @@ private struct DayPage: View {
     @Query private var tasks: [TaskItem]
     @Query(sort: \TaskItem.createdAt) private var leftovers: [TaskItem]
     @AppStorage("leftoversHiddenOn") private var leftoversHiddenOn = ""
+    /// What's typed in the food field, shared with the suggestions above the keyboard.
+    @State private var foodDraft = ""
 
     init(day: String, today: String,
+         foodFocus: FocusState<String?>.Binding,
          onMove: @escaping (TaskItem, String) -> Void,
          onPickMove: @escaping (TaskItem) -> Void,
          onPickEvent: @escaping (EKEvent) -> Void) {
         self.day = day
         self.today = today
+        self.foodFocus = foodFocus
         self.onMove = onMove
         self.onPickMove = onPickMove
         self.onPickEvent = onPickEvent
@@ -433,6 +448,11 @@ private struct DayPage: View {
 
                 TasksSection(day: day, today: today, tasks: TaskItem.ordered(tasks), scroll: proxy,
                              onMove: onMove, onPickMove: onPickMove)
+
+                // Nothing to log on days still to come.
+                if day <= today {
+                    FoodSection(day: day, draft: $foodDraft, focus: foodFocus, scroll: proxy)
+                }
             }
             // Grouped, not inset grouped: rows sit on the page with no card, and an inset-grouped section
             // rounds the top of its first cell, which showed through as larger corners on a lifting row.
@@ -443,6 +463,12 @@ private struct DayPage: View {
             .contentMargins(.horizontal, 4, for: .scrollContent)
             .contentMargins(.top, 4, for: .scrollContent)
             .scrollDismissesKeyboard(.interactively)
+            // Just above the keyboard while the food field is focused; tapping one adds it.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if foodFocus.wrappedValue == day {
+                    FoodStrip(day: day, draft: $foodDraft)
+                }
+            }
         }
     }
 }
