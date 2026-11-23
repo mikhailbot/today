@@ -19,6 +19,12 @@ struct DayView: View {
     @State private var keyboardUp = false
     /// The header folds to one line once the day scrolls.
     @State private var headerCollapsed = false
+    /// The unfolded header's height: the day pages start below it and scroll up under the slab.
+    @State private var headerHeight: CGFloat = 0
+    /// How far the day scrolls before the header folds: about as far as the header shrinks, so the
+    /// content reaches the folded slab's edge as it folds. A measured folded height would only be
+    /// known after the first fold, and moving the point it folds at could unfold it again.
+    @ScaledMetric(relativeTo: .largeTitle) private var foldDistance: CGFloat = 45
     @State private var celebrating = false
     /// The day whose food field has focus; the Today button steps aside for its suggestions.
     @FocusState private var foodFocus: String?
@@ -26,23 +32,32 @@ struct DayView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
+            // The header floats over the day pages, so folding it never moves the day or changes how far
+            // it scrolls.
+            ZStack(alignment: .top) {
                 DayTop(day: $day, today: today, collapsed: headerCollapsed,
                        onPickDate: { showDatePicker = true },
                        onSettings: { showSettings = true })
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                        if !headerCollapsed { headerHeight = height }
+                    }
                     // Above the pages, so nothing scrolling shows over the slab while it folds.
                     .zIndex(1)
-                DayPager(day: $day, today: today, anchor: anchor,
+                    // VoiceOver still reads the header before the day under it.
+                    .accessibilitySortPriority(1)
+                DayPager(day: $day, today: today, anchor: anchor, foldDistance: foldDistance,
                          foodFocus: $foodFocus,
                          onMove: move,
                          onPickMove: { movingTask = $0 },
                          onPickEvent: { shownEvent = ShownEvent(event: $0) },
                          onScrolled: { scrolled in
                              guard scrolled != headerCollapsed else { return }
-                             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4, bounce: 0.15)) {
+                             // No overshoot: it settles over the day while the day scrolls or bounces on its own.
+                             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4, bounce: 0)) {
                                  headerCollapsed = scrolled
                              }
                          })
+                    .safeAreaPadding(.top, headerHeight)
             }
             .onChange(of: day) {
                 withAnimation(reduceMotion ? nil : .snappy) { headerCollapsed = false }
@@ -243,7 +258,7 @@ struct LastMove {
     let to: String
 }
 
-/// The header and week strip on the theme's slab, pinned above the day pages.
+/// The header and week strip on the theme's slab, floating over the top of the day pages.
 private struct DayTop: View {
     @Binding var day: String
     let today: String
@@ -327,6 +342,8 @@ private struct DayPager: View {
     let today: String
     /// Pages are days counted from here, so their ids stay put as `day` moves.
     let anchor: String
+    /// How far the shown day scrolls before `onScrolled` reports it scrolled.
+    let foldDistance: CGFloat
     let foodFocus: FocusState<String?>.Binding
     let onMove: (TaskItem, String) -> Void
     let onPickMove: (TaskItem) -> Void
@@ -357,7 +374,7 @@ private struct DayPager: View {
                         DayPage(day: key, today: today,
                                 foodFocus: foodFocus,
                                 onMove: onMove, onPickMove: onPickMove, onPickEvent: onPickEvent)
-                            .onScrolledDown { if key == day { onScrolled($0) } }
+                            .onScrolledDown(past: foldDistance) { if key == day { onScrolled($0) } }
                     }
                     .containerRelativeFrame(.horizontal)
                 }
@@ -738,10 +755,16 @@ extension View {
         }
     }
 
-    /// Reports whether the scroll view inside has scrolled down from the top. iOS 18 and later.
-    @ViewBuilder func onScrolledDown(_ action: @escaping (Bool) -> Void) -> some View {
+    /// Reports whether the scroll view inside has scrolled further than `distance` from the top. Pulling
+    /// past the end doesn't count, so a day that fits never reports scrolling. iOS 18 and later.
+    @ViewBuilder func onScrolledDown(past distance: CGFloat, _ action: @escaping (Bool) -> Void) -> some View {
         if #available(iOS 18, *) {
-            onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 24 } action: { _, down in
+            onScrollGeometryChange(for: Bool.self) { geometry in
+                let scrolled = geometry.contentOffset.y + geometry.contentInsets.top
+                let end = geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom
+                    - geometry.containerSize.height
+                return min(scrolled, end) > distance
+            } action: { _, down in
                 action(down)
             }
         } else {
