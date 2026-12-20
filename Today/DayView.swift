@@ -363,6 +363,10 @@ private struct DayPager: View {
     }
 
     var body: some View {
+        ScrollViewReader { pager($0) }
+    }
+
+    private func pager(_ proxy: ScrollViewProxy) -> some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 0) {
                 ForEach(Self.pages, id: \.self) { n in
@@ -385,9 +389,17 @@ private struct DayPager: View {
         .scrollIndicators(.hidden)
         .scrollPosition(id: $page)
         .onAppear { page = DayKey.days(from: anchor, to: day) }
-        .onScrollingChange { scrolling in
+        .onScrollingChange { scrolling, offset in
             self.scrolling = scrolling
-            if !scrolling { select(page) }
+            guard !scrolling else { return }
+            // SwiftUI's paging sometimes drops its target mid-swipe: the pages snap back to the one they left,
+            // then coast to a stop between two days. Finish the turn to the nearer one.
+            let nearest = offset.rounded()
+            if abs(offset - nearest) > 0.01 {
+                withAnimation(WeekStrip.slide) { proxy.scrollTo(Self.pages.lowerBound + Int(nearest), anchor: .leading) }
+            } else {
+                select(page)
+            }
         }
         .onChange(of: page) { _, page in
             if !scrolling { select(page) }
@@ -746,10 +758,13 @@ extension View {
 }
 
 extension View {
-    /// Reports when the scroll view inside starts and stops moving, under a finger or settling. iOS 18 and later.
-    @ViewBuilder func onScrollingChange(_ action: @escaping (Bool) -> Void) -> some View {
+    /// Reports when the scroll view inside starts and stops moving, under a finger or settling, and how many of its
+    /// own widths it has scrolled across. iOS 18 and later.
+    @ViewBuilder func onScrollingChange(_ action: @escaping (Bool, CGFloat) -> Void) -> some View {
         if #available(iOS 18, *) {
-            onScrollPhaseChange { _, phase in action(phase.isScrolling) }
+            onScrollPhaseChange { _, phase, context in
+                action(phase.isScrolling, context.geometry.contentOffset.x / context.geometry.containerSize.width)
+            }
         } else {
             self
         }
