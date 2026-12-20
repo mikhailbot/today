@@ -118,7 +118,10 @@ struct DayView: View {
                     }
                 }
                 .animation(.snappy, value: day == today)
-                .animation(.snappy, value: foodFocus == nil)
+                // The buttons only animate back. Shrinking this inset with an animation as the keyboard comes
+                // up lays the day out above the keyboard until it ends, then the day drops its scroll and
+                // can leave the food field under the keyboard.
+                .animation(foodFocus == nil ? .snappy : nil, value: foodFocus == nil)
             }
         }
         .sheet(isPresented: $showDatePicker) { datePicker }
@@ -135,7 +138,7 @@ struct DayView: View {
             withAnimation { lastMove = nil }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-            withAnimation(.snappy) { keyboardUp = true }
+            keyboardUp = true
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
             withAnimation(.snappy) { keyboardUp = false }
