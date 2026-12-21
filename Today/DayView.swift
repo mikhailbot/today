@@ -392,7 +392,7 @@ private struct DayPager: View {
         .scrollIndicators(.hidden)
         .scrollPosition(id: $page)
         .onAppear { page = DayKey.days(from: anchor, to: day) }
-        .onScrollingChange { scrolling, offset in
+        .onScrollingChange { scrolling, offset, animated in
             self.scrolling = scrolling
             guard !scrolling else { return }
             // SwiftUI's paging sometimes drops its target mid-swipe: the pages snap back to the one they left,
@@ -400,6 +400,12 @@ private struct DayPager: View {
             let nearest = offset.rounded()
             if abs(offset - nearest) > 0.01 {
                 withAnimation(WeekStrip.slide) { proxy.scrollTo(Self.pages.lowerBound + Int(nearest), anchor: .leading) }
+            } else if animated {
+                // SwiftUI holds on to an animated scroll's target: the next swipe the other way snaps back to it as
+                // soon as `page` changes. Setting the page afresh, unanimated, lets go of it. `scrollTo` doesn't
+                // set `page`, so take it from where the pages rest.
+                page = nil
+                DispatchQueue.main.async { page = Self.pages.lowerBound + Int(nearest) }
             } else {
                 select(page)
             }
@@ -761,12 +767,13 @@ extension View {
 }
 
 extension View {
-    /// Reports when the scroll view inside starts and stops moving, under a finger or settling, and how many of its
-    /// own widths it has scrolled across. iOS 18 and later.
-    @ViewBuilder func onScrollingChange(_ action: @escaping (Bool, CGFloat) -> Void) -> some View {
+    /// Reports when the scroll view inside starts and stops moving, under a finger or settling, how many of its
+    /// own widths it has scrolled across, and whether an animated scroll moved it last. iOS 18 and later.
+    @ViewBuilder func onScrollingChange(_ action: @escaping (Bool, CGFloat, Bool) -> Void) -> some View {
         if #available(iOS 18, *) {
-            onScrollPhaseChange { _, phase, context in
-                action(phase.isScrolling, context.geometry.contentOffset.x / context.geometry.containerSize.width)
+            onScrollPhaseChange { old, phase, context in
+                action(phase.isScrolling, context.geometry.contentOffset.x / context.geometry.containerSize.width,
+                       old == .animating)
             }
         } else {
             self
