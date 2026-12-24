@@ -8,7 +8,7 @@ extension EnvironmentValues {
 }
 
 /// A little pill of the slab's colour that pops up at the bottom of the day, its check drawing
-/// itself in while a handful of the mark's bars and dots burst out of it like confetti.
+/// itself in while a handful of the day's bars and dots burst out of it like confetti.
 struct AllDoneCelebration: View {
     @State private var check = 0.0
     @State private var burst = 0.0
@@ -70,7 +70,7 @@ private struct Check: Shape {
     }
 }
 
-/// One of the mark's bars or dots, thrown up out of the pill and falling back as it fades.
+/// One of the bars or dots, thrown up out of the pill and falling back as it fades.
 private struct Confetti {
     enum Shade { case slab, now, future, accent }
     /// Launch angle in degrees, 0 to the right and -90 straight up.

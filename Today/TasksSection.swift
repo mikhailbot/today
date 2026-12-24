@@ -192,7 +192,7 @@ private struct TaskRow: View {
     }
 }
 
-/// An open task is a ring in the icon's past grey; a done one fills with the tint, like the now dot.
+/// An open task is a ring in the past bars' grey; a done one fills with the tint, like the now dot.
 private struct CheckMark: View {
     let isDone: Bool
     let size: CGFloat

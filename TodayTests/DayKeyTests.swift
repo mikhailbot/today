@@ -92,6 +92,13 @@ struct ThemeTests {
         }
     }
 
+    /// A theme whose icon isn't in the build would leave the last theme's icon on the Home Screen.
+    @Test func everyThemeHasItsIcon() {
+        let icons = Bundle.main.object(forInfoDictionaryKey: "CFBundleIcons") as? [String: Any]
+        let alternates = icons?["CFBundleAlternateIcons"] as? [String: Any] ?? [:]
+        #expect(Set(alternates.keys) == Set(Theme.allCases.compactMap(\.iconName)))
+    }
+
     /// The setting is stored under the old highlight key; every colour it offered still opens a theme.
     @Test func readsStoredHighlightColours() {
         #expect(Theme(rawValue: "standard") == .standard)

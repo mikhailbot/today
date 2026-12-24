@@ -2,9 +2,9 @@ import SwiftUI
 import UIKit
 
 /// The app's colour theme, kept in @AppStorage. A theme sets the accent, the page's tinted paper,
-/// the ink, and the mark's past, now and future, each in light and dark.
+/// the ink, and the day's past, now and future, each in light and dark. The app icon follows it too.
 enum Theme: String, CaseIterable, Identifiable {
-    /// Indigo, the app icon's colour. Stored as "standard" from when this setting was a highlight colour.
+    /// Indigo, the primary app icon's colour. Stored as "standard" from when this setting was a highlight colour.
     case standard, clay, moss, tide, plum, graphite
 
     /// The key of the highlight colour setting this replaced, so a stored choice carries over.
@@ -31,7 +31,7 @@ enum Theme: String, CaseIterable, Identifiable {
     struct Palette {
         /// Buttons, the selected day, ticked tasks.
         var accent: UInt32
-        /// The mark's now: its dot and line, and the words that say what time it is.
+        /// The now dot and its line, and the words that say what time it is.
         var now: UInt32
         /// The page.
         var paper: UInt32
@@ -40,9 +40,9 @@ enum Theme: String, CaseIterable, Identifiable {
         var ink: UInt32
         var secondaryInk: UInt32
         var tertiaryInk: UInt32
-        /// The mark's past bars: hours gone, finished events.
+        /// Past bars: hours gone, finished events.
         var past: UInt32
-        /// The mark's future bars: hours to come.
+        /// Future bars: hours to come.
         var future: UInt32
 
         /// Text on the accent, such as the selected day's number: the paper or the ink, whichever reads better.
@@ -116,13 +116,42 @@ enum Theme: String, CaseIterable, Identifiable {
         })
     }
 
-    /// Quiet things on the slab, such as the settings gear: the mark's light future tint, which reads
+    /// Quiet things on the slab, such as the settings gear: the light future tint, which reads
     /// on the slab in both appearances without competing with its text.
     var softOnSlab: Color { Color(uiColor: UIColor(hex: palette(.light).future)) }
 
     /// The now dot on the slab: the text colour, except Graphite keeps its one red mark for now.
     var nowOnSlab: Color {
         self == .graphite ? Color(uiColor: UIColor(hex: palette(.dark).now)) : onSlab
+    }
+
+    /// The app icon's ground, top to bottom, and the pieces of its arc.
+    struct IconColors {
+        let top, bottom, past, now, left: Color
+    }
+
+    /// The icon as the slab with white on it in light, and the accent on the dark page in dark. The
+    /// AppIcon files hold the same colours, so change them together.
+    func iconColors(_ scheme: ColorScheme) -> IconColors {
+        let p = palette(scheme)
+        func color(_ hex: UInt32, lightened amount: CGFloat = 0) -> Color {
+            Color(uiColor: UIColor(hex: hex).mixed(with: .white, by: amount))
+        }
+        return scheme == .dark
+            ? IconColors(top: color(p.card, lightened: 0.05), bottom: color(p.paper),
+                         past: color(p.past, lightened: 0.1), now: color(p.now), left: color(p.accent))
+            : IconColors(top: color(p.accent, lightened: self == .graphite ? 0.13 : 0.2), bottom: color(p.accent),
+                         past: color(p.accent, lightened: 0.32), now: nowOnSlab, left: .white)
+    }
+
+    /// The alternate app icon in this theme's colours, or nil for the primary one, which is Indigo.
+    var iconName: String? { self == .standard ? nil : "AppIcon-\(name)" }
+
+    /// Puts the theme's icon on the Home Screen. iOS shows an alert every time an app changes its icon,
+    /// so this does nothing when it's already the right one.
+    @MainActor func applyIcon() {
+        guard UIApplication.shared.alternateIconName != iconName else { return }
+        UIApplication.shared.setAlternateIconName(iconName)
     }
 
     /// One palette colour, following light and dark.
@@ -155,11 +184,11 @@ extension ShapeStyle where Self == ThemeColor {
     static var secondaryInk: ThemeColor { ThemeColor(role: \.secondaryInk) }
     static var tertiaryInk: ThemeColor { ThemeColor(role: \.tertiaryInk) }
     static var onAccent: ThemeColor { ThemeColor(role: \.onAccent) }
-    /// The icon's past bars.
+    /// Past bars.
     static var past: ThemeColor { ThemeColor(role: \.past) }
-    /// The icon's dot and line.
+    /// The now dot and its line.
     static var now: ThemeColor { ThemeColor(role: \.now) }
-    /// The icon's future bars.
+    /// Future bars.
     static var future: ThemeColor { ThemeColor(role: \.future) }
 }
 

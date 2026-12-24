@@ -93,7 +93,7 @@ struct DayHeader: View {
         }
     }
 
-    /// The day as you'd say it, with the mark's now dot in the slab's colours on today.
+    /// The day as you'd say it, with the now dot in the slab's colours on today.
     private func spoken(_ eyebrow: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             if day == today {

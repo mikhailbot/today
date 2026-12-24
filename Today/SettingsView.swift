@@ -82,6 +82,9 @@ struct SettingsView: View {
             }
         }
         .themedSheet()
+        // Not as themes are tried, since iOS shows an alert for every icon change. The sheet's onDismiss
+        // would still see the theme from when Settings opened.
+        .onDisappear { theme.applyIcon() }
     }
 
     /// Turning it on asks iOS first and saves the choice once that's answered, so the badge is only set
@@ -163,8 +166,8 @@ private extension Appearance {
 }
 
 /// Each theme as its own day in miniature, like a tiny phone: the slab with the date and its now dot,
-/// then the mark's past, now and future on the paper. The chosen one lifts, ringed in its accent,
-/// and its mark draws itself in again.
+/// then the past, now and future bars on the paper. The chosen one lifts, ringed in its accent,
+/// and its bars draw themselves in again.
 private struct ThemePicker: View {
     @Binding var selected: Theme
 
@@ -225,7 +228,7 @@ private struct ThemeDay: View {
                 UnevenRoundedRectangle(bottomLeadingRadius: 10, bottomTrailingRadius: 10, style: .continuous)
                     .fill(theme.slab.gradient)
             }
-            AppMarkGlyph(reveal: reveal)
+            DayBars(reveal: reveal)
                 .frame(height: 30)
                 .padding(.vertical, 9)
         }

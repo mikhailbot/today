@@ -90,7 +90,7 @@ struct EventsSection: View {
     private let barGap: CGFloat = 10
     private let nowDot: CGFloat = 10
 
-    /// The calendar's colour as one of the icon's short bars; grey once the event is over.
+    /// The calendar's colour as a short bar; grey once the event is over.
     private func bar(_ event: EKEvent, past: Bool) -> some View {
         Capsule()
             .fill(past ? AnyShapeStyle(.past) : AnyShapeStyle(Color(cgColor: event.calendar.cgColor)))
@@ -219,7 +219,7 @@ struct EventsSection: View {
         return ("\(text) left", "\(spokenDuration(minutes: minutes)) left")
     }
 
-    /// Folds the past away behind a few grey bars, the icon's past.
+    /// Folds the past away behind a couple of past bars.
     private func earlierRow(count: Int) -> some View {
         Button {
             withAnimation(reduceMotion ? nil : .snappy) { showsEarlier.toggle() }
@@ -251,7 +251,7 @@ struct EventsSection: View {
         .accessibilityLabel(showsEarlier ? "Hide earlier events" : "Show \(count) earlier events")
     }
 
-    /// The icon's mark between events, carrying the time, with its dot centred on the calendar bars.
+    /// The now line between events, carrying the time, with its dot centred on the calendar bars.
     @ViewBuilder private var nowLine: some View {
         let line = NowLine(dot: nowDot).padding(.leading, (barWidth - nowDot) / 2)
         let label = Text(time(now))
@@ -277,7 +277,7 @@ struct EventsSection: View {
         .accessibilityLabel("Now, \(time(now))")
     }
 
-    /// One of the icon's bars, past or future, beside a word about the day.
+    /// A past or future bar beside a word about the day.
     private var emptyRow: some View {
         let past = day < today
         return HStack(spacing: 10) {
@@ -317,7 +317,7 @@ struct EventsSection: View {
     }
 }
 
-/// How far through the event in progress we are: a track with the icon's dot riding along it.
+/// How far through the event in progress we are: a track with the now dot riding along it.
 private struct ProgressLine: View {
     let fraction: Double
 

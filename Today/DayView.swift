@@ -528,7 +528,7 @@ func spokenDay(_ day: String, today: String, now: Date) -> String {
 }
 
 /// The week on the slab. The selected day is a tall pill around its letter and number that glides
-/// from day to day; under each day, two of the mark's bars show how full it is.
+/// from day to day; under each day, two small bars show how full it is.
 private struct WeekStrip: View {
     @Binding var day: String
     let today: String
@@ -682,7 +682,7 @@ private struct WeekStrip: View {
         }
     }
 
-    /// The day's load as two of the mark's bars: hours booked on top (six hours fills it), tasks below
+    /// The day's load as two small bars: hours booked on top (six hours fills it), tasks below
     /// (five fills it). The task bar stays bright while any are open, so leftovers still show, and
     /// dims once they're all done.
     private func loadBars(_ load: Load, ink: Color) -> some View {
@@ -714,7 +714,7 @@ private struct LeftoversBanner: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        // A quiet prompt: the icon's grey past bar on the left ties it to yesterday.
+        // A quiet prompt: a grey past bar on the left ties it to yesterday.
         HStack(alignment: .top, spacing: 12) {
             Capsule()
                 .fill(.past)
