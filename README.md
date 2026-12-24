@@ -13,8 +13,9 @@ What it does:
 - Lets you add a task to any day, tick it off, fix its title, delete it, and move an unfinished task to another day.
 - Lets you note what you ate today or on a past day, one food at a time, and fix or delete an entry.
 - Syncs tasks and food across your own devices through iCloud.
+- Can show the number of today's open tasks as a badge on the app's icon.
 
-What it doesn't do (YAGNI): due times, reminders or notifications, recurrence, priorities, tags, projects, subtasks, notes, a custom event editor, accounts, or any server. For food: calories, nutrients, portions, meal labels, times, photos, streaks, charts, search across days, export, or planning meals ahead.
+What it doesn't do (YAGNI): due times, reminders or notification alerts, recurrence, priorities, tags, projects, subtasks, notes, a custom event editor, accounts, or any server. For food: calories, nutrients, portions, meal labels, times, photos, streaks, charts, search across days, export, or planning meals ahead.
 
 ## Screens
 
@@ -24,7 +25,7 @@ What it doesn't do (YAGNI): due times, reminders or notifications, recurrence, p
 | Food | One pill per food, in the order added, wrapping across the page. The add field reads "What did you eat?" on an empty day and "Add food" after that; Return adds exactly what you typed and keeps the keyboard up, and Return on an empty field puts it away. While it's focused, a strip of suggestions sits just above the keyboard and a tap adds one: your five most-logged foods while the field is empty, then, as you type, up to eight of your own foods and then common ones that match. Tap a pill to fix its name (clearing it deletes the entry); long-press for **Delete**. |
 | Move to… | Long-press a task for **Tomorrow** (one tap) or **Move…**, which opens a sheet with Tomorrow, Next week and a month picker, and **Delete**. Done tasks only offer Delete. |
 | Leftovers prompt | When yesterday still has open tasks, a banner on today offers **Bring to today** (moves them all) or **Not now** (hides the banner until tomorrow). Nothing moves without asking. |
-| Settings | Turn individual calendars on or off. Shows iCloud sync status. Appearance is a one-tap System / Light / Dark toggle; each theme is shown as its own day in miniature. |
+| Settings | Turn individual calendars on or off. Shows iCloud sync status. **App icon badge** turns the badge on or off. Appearance is a one-tap System / Light / Dark toggle; each theme is shown as its own day in miniature. |
 | First run | Asks for calendar access. "Just tasks for now" skips it. |
 
 ## Decisions
@@ -42,6 +43,7 @@ What it doesn't do (YAGNI): due times, reminders or notifications, recurrence, p
 - **Food suggestions come from the journal itself.** Your foods are the distinct names in your entries, counted, so there's no separate list to keep up and deleting a typo's only entry removes it from suggestions. While typing, the strip shows your foods whose name starts with the text (most-logged first), then your foods where every typed word starts one of their words ("salad" finds Chicken Caesar salad), then the same two tiers from `CommonFoods.txt`, about 1,000 everyday names, most common first. Case and accents are ignored: "cafe" finds Café au lait, and "coffee" and "Coffee" count as one food. Suggestions sit above the keyboard because Food is last on the page, where a list under the field would be covered. The food field has autocorrection off, so iOS's own predictive bar doesn't stack under the strip, and the Today corner button steps aside while it's focused.
 - **Events are edited with Apple's screens.** Tapping an event opens Apple's event detail sheet, with its Edit and Delete for events you can change; the floating calendar button opens Apple's event editor, starting at the next hour today or 9:00 on other days, in the default calendar. Apple's detail sheet always shows Delete (`allowsEditing` only hides Edit), so a read-only sheet wasn't possible.
 - **Declined invitations are hidden.** All-day events show as a slim row at the top of the events card.
+- **The badge is off until you ask for it**, since iOS asks to allow notifications before an app can badge its icon. It counts today's open tasks only, not leftovers, like the "left" count beside Tasks. If badges aren't allowed in iOS Settings, the switch stays on, says so and links there, and the badge comes back once they are.
 - **iPhone only.** iCloud sync still covers a second iPhone or a reinstall.
 - **No quick add from outside the app** in v1 (no Siri, Shortcuts or Control Center).
 
@@ -58,6 +60,7 @@ All built-in frameworks, iOS 17+, iPhone only (`TARGETED_DEVICE_FAMILY = 1`).
   - New event: `EKEventEditViewController` with an unsaved `EKEvent` on the viewed day, also wrapped and shown as a sheet. It saves to the store itself.
   - Listen for `.EKEventStoreChanged` and refetch.
   - Store the IDs of hidden calendars (`calendarIdentifier`) in `@AppStorage`. Events themselves are never stored.
+- **UserNotifications** for the badge, asking for `.badge` only. The count for each coming day is scheduled as a local notification at midnight with a badge and no title, body or sound, so it changes overnight without an alert or the app being opened. They're all scheduled again whenever the open tasks change.
 - **SwiftData + CloudKit** (private database) for tasks and food.
   - Turn on the iCloud capability with a CloudKit container, plus Background Modes → Remote notifications.
   - CloudKit-backed models need every property optional or defaulted, and no `@Attribute(.unique)`.

@@ -1,5 +1,6 @@
 import EventKit
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     @Environment(CalendarStore.self) private var calendar
@@ -9,6 +10,12 @@ struct SettingsView: View {
     /// Kept here and passed down: when the picker in its List row kept its own @AppStorage, the row
     /// stopped redrawing after the first change and the checkmark stayed on the first theme picked.
     @AppStorage(Theme.storageKey) private var theme = Theme.standard
+    @AppStorage(TaskBadge.storageKey) private var showsBadge = false
+    /// iOS is asking whether the app may show a badge.
+    @State private var askingForBadge = false
+    /// The badge is switched on here but not allowed in iOS Settings.
+    @State private var badgeBlocked = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -34,6 +41,17 @@ struct SettingsView: View {
                     #endif
                 }
                 Section {
+                    Toggle(isOn: badgeSwitch) {
+                        Label("App icon badge", systemImage: "app.badge")
+                    }
+                    if badgeBlocked {
+                        Button("Open Settings") { CalendarStore.openSettings() }
+                    }
+                } footer: {
+                    Text(badgeBlocked ? "Notifications or badges are off for Today in iOS Settings."
+                         : "Shows how many of today's tasks are still open.")
+                }
+                Section {
                     LabeledContent {
                         AppearanceToggle(selected: $appearance)
                     } label: {
@@ -52,6 +70,9 @@ struct SettingsView: View {
                 }
             }
             .themedRows()
+            .task(id: "\(showsBadge)|\(scenePhase)") {
+                badgeBlocked = showsBadge ? await !TaskBadge.isAllowed() : false
+            }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -61,6 +82,22 @@ struct SettingsView: View {
             }
         }
         .themedSheet()
+    }
+
+    /// Turning it on asks iOS first and saves the choice once that's answered, so the badge is only set
+    /// after iOS has allowed it.
+    private var badgeSwitch: Binding<Bool> {
+        Binding {
+            showsBadge || askingForBadge
+        } set: { isOn in
+            guard isOn else { showsBadge = false; return }
+            askingForBadge = true
+            Task {
+                _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: .badge)
+                showsBadge = true
+                askingForBadge = false
+            }
+        }
     }
 
     private var syncIsOn: Bool {

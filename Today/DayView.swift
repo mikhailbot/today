@@ -124,6 +124,7 @@ struct DayView: View {
                 .animation(foodFocus == nil ? .snappy : nil, value: foodFocus == nil)
             }
         }
+        .modifier(TaskBadge(today: today))
         .sheet(isPresented: $showDatePicker) { datePicker }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(item: $movingTask) { task in

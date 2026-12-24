@@ -106,3 +106,13 @@ struct ThemeTests {
         for theme in Theme.allCases { #expect(Theme(rawValue: theme.rawValue) == theme) }
     }
 }
+
+struct TaskBadgeTests {
+    /// Past days don't count, and the badge clears on a day with nothing open after one that had something.
+    @Test func countsOpenTasksFromTodayOn() {
+        let days = ["2026-10-28", "2026-10-30", "2026-10-30", "2026-10-31", "2026-11-04"]
+        #expect(TaskBadge.counts(openDays: days, today: "2026-10-29")
+                == ["2026-10-30": 2, "2026-10-31": 1, "2026-11-01": 0, "2026-11-04": 1, "2026-11-05": 0])
+        #expect(TaskBadge.counts(openDays: days, today: "2026-10-30")["2026-10-30"] == 2)
+    }
+}
